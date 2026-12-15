@@ -2737,4 +2737,35 @@ export const templates: DeviceTemplate[] = [
       { ...port("AC In (1 m cord)", "power", "input", "none"), notes: "1 m cord, bare end (black L / white N / green E). 100-240 V 50/60 Hz switched (non-dim) power: 146 W / 1.25 A at 120 V, 143 W / 0.67 A at 230 V; inrush 32 A at 120 V. No power thru." },
     ],
   },
+  {
+    id: "a18c441f-fb48-48cd-a78f-a4097f6a3339",
+    deviceType: "avoip-encoder",
+    label: "Extron NAV E 201 D",
+    shortName: "NAV E 201 D",
+    manufacturer: "Extron", modelNumber: "NAV E 201 D (60-1525-06 White / 60-1525-05 Black)",
+    referenceUrl: "https://media.extron.com/public/download/files/specs/nav_e_201_d_5816_D4.pdf",
+    searchTerms: ["nav e 201 d", "nave201d", "60-1525-06", "60-1525-05", "extron nav", "navigator encoder", "av over ip encoder", "avoip encoder", "hdmi wall plate encoder", "decorator wallplate", "3-gang wall plate", "pure3", "dwav"],
+    widthMm: 134.4, heightMm: 69, depthMm: 46, weightKg: 0.68,
+    powerDrawW: 19.5,
+    voltage: "External PSU: 100-240 VAC 50-60 Hz in, 12 VDC 2.0 A (24 W) out; or PoE+ IEEE 802.3at Type 2 class 4. Device 19.5 W, device + PSU 22.1 W",
+    unitCost: 3719.52,   // sale price (CRM Unit_Price / MSRP) - never dealer cost in this public file
+    dwavVerified: true,
+    // NAV 1G Pro AV over IP encoder in a 3-gang decorator-style wallplate: HDMI in + HDMI loop out on the face, PURE3 video and
+    // audio (LPCM and AES67) out over one 1GbE RJ-45 (SRTP AES-128, multicast), PoE+ class 4 or a 12 VDC 2 A external PSU.
+    // Up to 4096x2160 @60 Hz 4:4:4 8-bit, HDMI 2.0 / HDCP 2.3, 18 Gbps; 250-900 Mbps stream, <1 frame encode/decode.
+    // Device 5.29 W x 2.72 H x 1.81 D in (134.4 x 69.0 x 46.0 mm; depth excludes connectors; 4.12 in tall with mounting tabs);
+    // faceplate 6.38 W x 4.50 H x 0.72 D in. Fits a US 3-gang box or the included 3-gang bracket; wider than a standard 3-gang
+    // device, so nothing may sit immediately beside it. 1.5 lb. Fan cooled, bottom to top - keep vents clear. 0-40 C.
+    // White 60-1525-06, Black 60-1525-05. Same as the NAV E 401 D minus its LAN-EXT switch port. Verified 2026-12-15 against
+    // Extron spec sheet 5816-D4 (Dec 2022) and setup guide 68-2978-50 Rev. B.
+    ports: [
+      { ...port("HDMI In", "hdmi", "input", "hdmi"), notes: "Front panel, HDMI type A female. HDMI 1.4/2.0, DVI 1.0 (adapter), HDCP 1.4/2.3, 18 Gbps; up to 4096x2160 @60 Hz. 2-ch LPCM audio de-embedded for the stream. LockIt lacing bracket." },
+      { ...port("HDMI Out (loop)", "hdmi", "output", "hdmi"), notes: "Front panel, HDMI type A female. Loop-through of the HDMI input for a local monitor." },
+      { ...port("Config (USB mini-B)", "usb", "bidirectional", "usb-mini"), notes: "Front, behind the faceplate. Ethernet over USB for setup: fixed IP 203.0.113.22, found by Toolbelt / PCS." },
+      { ...port("NAV 1G / PoE+", "ethernet", "bidirectional", "rj45"), addressable: true, poeDrawW: 25.5, linkSpeed: "1G", notes: "Rear RJ-45, 1GbE to the managed NAV network: PURE3 video + LPCM / AES67 audio out (SRTP, multicast UDP, IGMPv2/v3, PTPv2), control. PoE+ 802.3at class 4; device draws 19.5 W. 330 ft CAT 5e/6/6a/7." },
+      { ...port("RS-232", "serial", "bidirectional", "phoenix"), notes: "Rear 3.5 mm 5-pole captive screw (Tx Rx G), shared with IR. 300-115200 baud, 9600 default. Bidirectional to a controlled device over the NAV network." },
+      { ...port("IR", "ir", "output", "phoenix"), notes: "Rear, same 3.5 mm 5-pole captive screw as RS-232 (S G). TTL 0-5 V IR, carrier and non-carrier, 30-300 kHz, to a controlled device." },
+      { ...port("Power 12 VDC", "power", "input", "phoenix"), notes: "Rear 2-pole captive screw, 12 V 1.7 A max. Included external PSU 100-240 VAC in, 12 VDC 2.0 A (24 W) out. Optional when PoE+ powers the unit." },
+    ],
+  },
 ];
