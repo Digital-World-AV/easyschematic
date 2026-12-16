@@ -3102,7 +3102,7 @@ export const templates: DeviceTemplate[] = [
     ports: [
       { ...port("HDMI In", "hdmi", "input", "hdmi"), notes: "HDMI type A female." },
       { ...port("HDMI Out (loop)", "hdmi", "output", "hdmi"), notes: "Loop-through of the HDMI input." },
-      { ...port("NAV 1G / PoE+", "ethernet", "bidirectional", "rj45"), poeDrawW: 30, addressable: true, linkSpeed: "1G", notes: "RJ-45, 1GbE to the NAV network. PoE+ 802.3at class 4." },
+      { ...port("NAV 1G / PoE+", "ethernet", "bidirectional", "rj45"), poeDrawW: 25.5, addressable: true, linkSpeed: "1G", notes: "RJ-45, 1GbE to the NAV network. PoE+ 802.3at class 4." },
       { ...port("RS-232", "serial", "bidirectional", "phoenix"), notes: "3.5 mm 3-pole captive screw." },
       { ...port("Power 12 VDC", "power", "input", "phoenix"), notes: "2-pole captive screw. Optional when PoE+ powers the unit." },
     ],
