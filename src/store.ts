@@ -305,7 +305,7 @@ function applyRoomLockState(nodes: SchematicNode[]): void {
 export interface Toast {
   id: string;
   message: string;
-  type: "error" | "success" | "info";
+  type: "error" | "warning" | "success" | "info";
 }
 
 interface Clipboard {

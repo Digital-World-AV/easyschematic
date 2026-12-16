@@ -1,9 +1,9 @@
 import type { SchematicNode, DeviceData, ConnectionEdge } from "./types";
+import { computeSwitchChecks, type PoeLoadStatus } from "./switchChecks";
 import { SIGNAL_LABELS } from "./types";
 import { NETWORK_SIGNAL_TYPES } from "./connectorTypes";
 import { findReachableDhcpServers } from "./networkValidation";
 import { getRoomLabel, escapeCsv } from "./packList";
-import { findPortByHandle } from "./portHandles";
 import { transformLabelNow } from "./labelCaseUtils";
 import type { ReportLayout } from "./reportLayout";
 import type { ReportTableData } from "./reportPdf";
@@ -153,57 +153,28 @@ export interface PoeBudgetRow {
   loadW: number;
   remainingW: number;
   overBudget: boolean;
+  percent?: number;
+  status: PoeLoadStatus;
 }
 
 /**
- * Compute PoE budget summary for switches: walks edges from each switch that has
- * poeBudgetW set, sums poeDrawW from directly connected device ports.
+ * PoE budget summary: every switch with a budget, or with powered devices connected.
+ * Counts through stubs and wall plates; see switchChecks.ts.
  */
 export function computePoeBudget(nodes: SchematicNode[], edges: ConnectionEdge[]): PoeBudgetRow[] {
-  const rows: PoeBudgetRow[] = [];
-  const nodeMap = new Map(nodes.map((n) => [n.id, n]));
-
-  for (const node of nodes) {
-    if (node.type !== "device") continue;
-    const data = node.data as DeviceData;
-    if (!data.poeBudgetW) continue;
-
-    const room = getRoomLabel(nodes, node.parentId);
-    let loadW = 0;
-
-    // Sum poeDrawW from ports of devices connected to this switch
-    for (const edge of edges) {
-      if (!edge.data || !NETWORK_SIGNAL_TYPES.has(edge.data.signalType)) continue;
-      let connectedNodeId: string | undefined;
-      let connectedHandle: string | null | undefined;
-      if (edge.source === node.id) {
-        connectedNodeId = edge.target;
-        connectedHandle = edge.targetHandle;
-      } else if (edge.target === node.id) {
-        connectedNodeId = edge.source;
-        connectedHandle = edge.sourceHandle;
-      }
-      if (!connectedNodeId || !connectedHandle) continue;
-
-      const connectedNode = nodeMap.get(connectedNodeId);
-      if (!connectedNode || connectedNode.type !== "device") continue;
-      const connData = connectedNode.data as DeviceData;
-      const port = findPortByHandle(connData, connectedHandle);
-      if (port?.poeDrawW) loadW += port.poeDrawW;
-    }
-
-    rows.push({
-      nodeId: node.id,
-      deviceLabel: transformLabelNow(data.label),
-      room,
-      budgetW: data.poeBudgetW,
-      loadW,
-      remainingW: data.poeBudgetW - loadW,
-      overBudget: loadW > data.poeBudgetW,
-    });
-  }
-
-  return rows;
+  return computeSwitchChecks(nodes, edges).loads
+    .filter((l) => l.budgetW || l.loadW > 0)
+    .map((l) => ({
+      nodeId: l.nodeId,
+      deviceLabel: transformLabelNow(l.label),
+      room: getRoomLabel(nodes, l.parentId),
+      budgetW: l.budgetW ?? 0,
+      loadW: l.loadW,
+      remainingW: Math.round(((l.budgetW ?? 0) - l.loadW) * 10) / 10,
+      overBudget: l.status === "over",
+      percent: l.percent,
+      status: l.status,
+    }));
 }
 
 export function getNetworkReportTableData(

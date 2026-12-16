@@ -185,6 +185,8 @@ export interface Port {
   notes?: string;
   /** PoE power draw in watts for this port (consumed when powered by switch) */
   poeDrawW?: number;
+  /** PoE watts this switch port can supply (15.4 af / 30 at / 60 or 90 bt); 0 = no PoE, omit when unknown */
+  poeSourceW?: number;
   /** USB-C Power Delivery watts this port can DELIVER (source side — charger, dock, laptop).
    *  Per-port, not a shared device budget: unlike PoE, USB-C doesn't pool power across ports. */
   usbcPowerSourceW?: number;

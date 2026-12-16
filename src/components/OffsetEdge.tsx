@@ -7,6 +7,7 @@ import {
 import { useSchematicStore } from "../store";
 import { LINE_STYLE_DASHARRAY, type ConnectionEdge, type LineStyle } from "../types";
 import { usbcPowerShortfallW } from "../connectorTypes";
+import { edgeSwitchIssue } from "../switchChecks";
 import { resolvePort } from "../packList";
 import { midCustomLabelPlacement } from "../stubPlacement";
 import { computeEdgeLengthEstimate, resolveCableLengthLabel } from "../cableLengthLabel";
@@ -87,6 +88,15 @@ function OffsetEdgeComponent({
       portFor(edge.target, edge.targetHandle),
     );
   });
+
+  // Switch link problem (port speed or PoE), derived live like the USB-C check above.
+  // Encoded as a string so the selector result stays stable between store updates.
+  const switchIssue = useSchematicStore((s) => {
+    const issue = edgeSwitchIssue(s.nodes, s.edges, id);
+    return issue ? `${issue.severity}\n${issue.short}\n${issue.message}` : null;
+  });
+  const [switchSeverity, switchShort, switchMessage] = switchIssue?.split("\n") ?? [];
+  const switchColor = switchSeverity === "error" ? "#dc2626" : "#f59e0b";
 
   // Check if this edge is hidden (part of a virtual pair, the secondary half)
   const isHiddenVirtualEdge = useSchematicStore((s) => s.hiddenVirtualEdgeIds.has(id));
@@ -294,6 +304,7 @@ function OffsetEdgeComponent({
             : {}),
         // USB-C power undersupply: amber dashed cue (yields to a gradient edge, which is rare here)
         ...(usbcShortfall != null && !hasGradient ? { stroke: "#f59e0b", strokeDasharray: "5 3" } : {}),
+        ...(switchIssue != null && !hasGradient ? { stroke: switchColor, strokeDasharray: "5 3" } : {}),
         ...(hasGradient ? { stroke: `url(#${gradientId})` } : {}),
       }
     : { ...style, strokeWidth: 0, opacity: 0 };
@@ -625,6 +636,29 @@ function OffsetEdgeComponent({
     </div>
   ) : null;
 
+  const switchWarningBadge = switchIssue != null && routeStr ? (
+    <div
+      key="switch-issue"
+      data-print-hide
+      title={switchMessage}
+      style={{
+        position: "absolute",
+        transform: `translate(-50%, -50%) translate(${customMidPt.x}px, ${customMidPt.y}px)`,
+        fontSize: 9,
+        fontWeight: 700,
+        lineHeight: 1.4,
+        color: "#fff",
+        background: switchColor,
+        padding: "0 4px",
+        borderRadius: 4,
+        whiteSpace: "nowrap",
+        pointerEvents: "auto",
+      }}
+    >
+      ⚠ {switchShort}
+    </div>
+  ) : null;
+
   // Cable-length badge (#100) — one per cable at the midpoint, nudged below the
   // centre so it clears a midpoint cable ID / custom label. Styled like the cable-ID
   // badge for a consistent set. Double-click opens the length editor (writes the same
@@ -705,13 +739,14 @@ function OffsetEdgeComponent({
   ) : null;
 
   // All labels + reconnect visuals rendered via EdgeLabelRenderer (HTML layer above all SVG edges)
-  const hasPortalContent = customLabels || cableIdLabels || reconnectVisuals || usbcWarningBadge || cableLengthBadge || pathEditHint;
+  const hasPortalContent = customLabels || cableIdLabels || reconnectVisuals || usbcWarningBadge || switchWarningBadge || cableLengthBadge || pathEditHint;
   const edgeLabelsPortal = hasPortalContent ? (
     <EdgeLabelRenderer>
       {cableIdLabels}
       {customLabels}
       {cableLengthBadge}
       {usbcWarningBadge}
+      {switchWarningBadge}
       {reconnectVisuals}
       {pathEditHint}
     </EdgeLabelRenderer>

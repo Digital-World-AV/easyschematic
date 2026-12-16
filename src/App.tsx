@@ -38,6 +38,7 @@ import IncompatibleConnectionDialog from "./components/IncompatibleConnectionDia
 import PortEditConflictDialog from "./components/PortEditConflictDialog";
 import DeviceSwapDialog from "./components/DeviceSwapDialog";
 import MobileGate from "./components/MobileGate";
+import SwitchCheckPanel from "./components/SwitchCheckPanel";
 import ToastContainer from "./components/ToastContainer";
 import PendingSubmissionBanner from "./components/PendingSubmissionBanner";
 import BetaBanner from "./components/BetaBanner";
@@ -1736,6 +1737,7 @@ function SchematicCanvas() {
       {!printView && <CanvasOriginOverlay />}
       <Background variant={BackgroundVariant.Dots} gap={GRID_SIZE} size={1} color={isDark ? "#374151" : "#d4d4d4"} />
       <Controls position="bottom-right" />
+      <Panel position="top-left"><SwitchCheckPanel /></Panel>
       <AutoRouteChip />
       <AutoRouteConfirmDialog />
       {showMinimap && (

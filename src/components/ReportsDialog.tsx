@@ -652,6 +652,7 @@ function NetworkReportTab() {
                 <th className={thClass}>Budget (W)</th>
                 <th className={thClass}>Load (W)</th>
                 <th className={thClass}>Remaining (W)</th>
+                <th className={thClass}>Used</th>
                 <th className={thClass}>Status</th>
               </tr>
             </thead>
@@ -660,11 +661,12 @@ function NetworkReportTab() {
                 <tr key={poe.nodeId} className={rowClass(i)}>
                   <td className={tdClass}>{poe.deviceLabel}</td>
                   <td className={tdClass}>{poe.room}</td>
-                  <td className={tdClass}>{poe.budgetW}</td>
+                  <td className={tdClass}>{poe.budgetW || "—"}</td>
                   <td className={tdClass}>{poe.loadW}</td>
-                  <td className={tdClass}>{poe.remainingW}</td>
-                  <td className={`${tdClass} ${poe.overBudget ? "text-red-600 font-semibold" : "text-green-600"}`}>
-                    {poe.overBudget ? "OVER BUDGET" : "OK"}
+                  <td className={tdClass}>{poe.budgetW ? poe.remainingW : "—"}</td>
+                  <td className={tdClass}>{poe.percent != null ? `${poe.percent}%` : "—"}</td>
+                  <td className={`${tdClass} ${{ over: "text-red-600 font-semibold", warning: "text-amber-600 font-semibold", unknown: "text-[var(--color-text-muted)]", ok: "text-green-600" }[poe.status]}`}>
+                    {{ over: "OVER BUDGET", warning: "80% OR MORE", unknown: "NO BUDGET ON FILE", ok: "OK" }[poe.status]}
                   </td>
                 </tr>
               ))}

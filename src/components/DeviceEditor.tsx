@@ -87,6 +87,7 @@ interface PortDraft {
   directAttach?: boolean;
   notes?: string;
   poeDrawW?: number;
+  poeSourceW?: number;
   usbcPowerSourceW?: number;
   usbcPowerDrawW?: number;
   linkSpeed?: string;
@@ -341,6 +342,7 @@ export default function DeviceEditor() {
       directAttach: p.directAttach,
       notes: p.notes,
       poeDrawW: p.poeDrawW,
+      poeSourceW: p.poeSourceW,
       usbcPowerSourceW: p.usbcPowerSourceW,
       usbcPowerDrawW: p.usbcPowerDrawW,
       linkSpeed: p.linkSpeed,
@@ -779,6 +781,7 @@ export default function DeviceEditor() {
         directAttach: p.directAttach,
         notes: p.notes,
         poeDrawW: p.poeDrawW,
+        poeSourceW: p.poeSourceW,
         usbcPowerSourceW: p.usbcPowerSourceW,
         usbcPowerDrawW: p.usbcPowerDrawW,
         linkSpeed: p.linkSpeed,
@@ -834,6 +837,7 @@ export default function DeviceEditor() {
       directAttach: p.directAttach,
       notes: p.notes,
       poeDrawW: p.poeDrawW,
+      poeSourceW: p.poeSourceW,
       usbcPowerSourceW: p.usbcPowerSourceW,
       usbcPowerDrawW: p.usbcPowerDrawW,
       linkSpeed: p.linkSpeed,
@@ -2945,6 +2949,8 @@ function PortRow({
               portId={port.id}
               poeDrawW={port.poeDrawW}
               onPoeDrawChange={(v) => onUpdate({ poeDrawW: v })}
+              poeSourceW={port.poeSourceW}
+              onPoeSourceChange={(v) => onUpdate({ poeSourceW: v })}
               linkSpeed={port.linkSpeed}
               onLinkSpeedChange={(v) => onUpdate({ linkSpeed: v })}
             />
@@ -2994,7 +3000,7 @@ function PortRow({
   );
 }
 
-const LINK_SPEED_OPTIONS = ["", "100M", "1G", "2.5G", "5G", "10G", "25G", "40G", "100G"];
+const LINK_SPEED_OPTIONS = ["", "10M", "100M", "1G", "2.5G", "5G", "10G", "25G", "40G", "100G"];
 
 function PortNetworkSection({
   config,
@@ -3002,6 +3008,8 @@ function PortNetworkSection({
   portId,
   poeDrawW,
   onPoeDrawChange,
+  poeSourceW,
+  onPoeSourceChange,
   linkSpeed,
   onLinkSpeedChange,
 }: {
@@ -3010,6 +3018,8 @@ function PortNetworkSection({
   portId: string;
   poeDrawW?: number;
   onPoeDrawChange: (v: number | undefined) => void;
+  poeSourceW?: number;
+  onPoeSourceChange: (v: number | undefined) => void;
   linkSpeed?: string;
   onLinkSpeedChange: (v: string | undefined) => void;
 }) {
@@ -3106,7 +3116,21 @@ function PortNetworkSection({
             placeholder="PoE (W)"
             min={0}
             onKeyDown={(e) => e.stopPropagation()}
+            title="Watts this port draws over PoE"
           />
+          <select
+            className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded px-1 py-0.5 text-[10px] outline-none focus:border-blue-500 cursor-pointer"
+            value={poeSourceW ?? ""}
+            onChange={(e) => onPoeSourceChange(e.target.value === "" ? undefined : Number(e.target.value))}
+            title="PoE this switch port supplies"
+          >
+            <option value="">Supplies PoE?</option>
+            <option value={0}>No PoE</option>
+            <option value={15.4}>PoE (15.4 W)</option>
+            <option value={30}>PoE+ (30 W)</option>
+            <option value={60}>PoE++ (60 W)</option>
+            <option value={90}>PoE++ (90 W)</option>
+          </select>
         </div>
       )}
     </div>

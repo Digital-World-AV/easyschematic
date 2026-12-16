@@ -3,24 +3,28 @@ import type { Toast } from "../store";
 
 const iconByType: Record<Toast["type"], string> = {
   error: "\u26A0",    // ⚠
+  warning: "\u26A0",  // ⚠
   success: "\u2713",  // ✓
   info: "\u2139",     // ℹ
 };
 
 const bgByType: Record<Toast["type"], string> = {
   error: "rgba(220, 38, 38, 0.15)",
+  warning: "rgba(245, 158, 11, 0.15)",
   success: "rgba(22, 163, 74, 0.15)",
   info: "rgba(59, 130, 246, 0.15)",
 };
 
 const borderByType: Record<Toast["type"], string> = {
   error: "rgba(220, 38, 38, 0.4)",
+  warning: "rgba(245, 158, 11, 0.4)",
   success: "rgba(22, 163, 74, 0.4)",
   info: "rgba(59, 130, 246, 0.4)",
 };
 
 const iconColorByType: Record<Toast["type"], string> = {
   error: "#dc2626",
+  warning: "#f59e0b",
   success: "#16a34a",
   info: "#3b82f6",
 };
