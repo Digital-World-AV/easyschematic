@@ -3219,7 +3219,7 @@ export const templates: DeviceTemplate[] = [
     manufacturer: "Lightware", modelNumber: "HDMI-UCX-TPX-RX107",
     referenceUrl: "https://assets.prod.pim.lightware.com/assets/File-Downloads/Technical-Documents/A&E-Specifications/HDMI-UCX-TPX-RX107-A&E_specification.pdf",
     searchTerms: ["hdmi-ucx-tpx-rx107", "tpx receiver", "lightware", "taurus ucx", "dwav"],
-    widthMm: 151.8, heightMm: 26, depthMm: 104.9,
+    widthMm: 104.9, heightMm: 26, depthMm: 151.8,
     powerDrawW: 24,
     voltage: "12 VDC 2 A or PoE from the Tx",
     unitCost: 1963.5,   // sale price (CRM Unit_Price / MSRP) - never dealer cost in this public file
@@ -5869,7 +5869,7 @@ export const templates: DeviceTemplate[] = [
     manufacturer: "WolfVision", modelNumber: "Cynap Pro",
     referenceUrl: "https://wolfvision.com/media/2174/download/WolfVision_Cynap_Pro_Product_Sheet_EN.pdf?v=3",
     searchTerms: ["cynap pro", "wolfvision cynap", "vsolution matrix", "dwav"],
-    widthMm: 218.7, heightMm: 88.2, depthMm: 428, weightKg: 4.491,
+    widthMm: 428, heightMm: 88.2, depthMm: 218.7, weightKg: 4.491,
     powerDrawW: 105,
     voltage: "AC mains, max 105 W",
     dwavVerified: true,
@@ -6617,7 +6617,7 @@ export const templates: DeviceTemplate[] = [
     manufacturer: "Middle Atlantic", modelNumber: "UPS-S500R",
     referenceUrl: "https://www.markertek.com/Attachments/Specifications/MIDDLEATLANTIC/UPS-S500R-Specifications.pdf",
     searchTerms: ["ups-s500r", "ups", "rackmount ups", "500va", "select series ups", "dwav"],
-    widthMm: 482.6, heightMm: 44, depthMm: 437, weightKg: 8.165,
+    widthMm: 482.6, heightMm: 44, depthMm: 230, weightKg: 8.165,
     voltage: "120 VAC 60 Hz, 500VA/300W",
     unitCost: 1030,   // sale price (CRM Unit_Price / MSRP) - never dealer cost in this public file
     dwavVerified: true,
