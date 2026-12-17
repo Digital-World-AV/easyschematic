@@ -6805,6 +6805,9 @@ export const templates: DeviceTemplate[] = [
     manufacturer: "LumenRadio", modelNumber: "Galileo RX (800-2311)",
     referenceUrl: "https://lumenradio.com/products/galileo-rx/",
     searchTerms: ["galileo rx", "lumenradio", "wireless dmx receiver", "din rail dmx receiver", "800-2311", "dwav"],
+    widthMm: 36.5, heightMm: 93, depthMm: 58.7, weightKg: 0.085,
+    powerDrawW: 2.5,
+    voltage: "12-24 VDC / 24 VAC",
     unitCost: 779.08,   // sale price (CRM Unit_Price / MSRP) - never dealer cost in this public file
     dwavVerified: true,
     ports: [
