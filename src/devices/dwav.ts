@@ -1766,7 +1766,7 @@ export const templates: DeviceTemplate[] = [
       { ...port("DataPort V2", "custom", "bidirectional", "db15"), notes: "HD-15 DataPort V2 for DPV2-compatible QSC signal processing accessories." },
       { ...port("OUTPUT 1", "speaker-level", "output", "terminal-block"), notes: "Covered barrier strip: direct (260 W / 8 Ohm) and isolated 25 / 70 / 100 V transformer terminals; the terminals used set the mode." },
       { ...port("OUTPUT 2", "speaker-level", "output", "terminal-block"), notes: "As OUTPUT 1. Bridge mono across both: 900 W / 8 Ohm or 1000 W at 140 / 200 V." },
-      { ...port("AC MAINS", "power", "input", "other"), notes: "100, 120 or 230 VAC, 50-60 Hz (regional). Inlet type not stated on the sheet." },
+      { ...port("AC MAINS", "power", "input", "iec"), notes: "100, 120 or 230 VAC, 50-60 Hz (regional). IEC inlet (ISA Series User Manual)." },
     ],
   },
   {
