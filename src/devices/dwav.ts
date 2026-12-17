@@ -2853,6 +2853,7 @@ export const templates: DeviceTemplate[] = [
       { ...port("Line Out 1-2", "analog-audio", "output", "phoenix"), channelCount: 2, notes: "3.5 mm 6-pole captive screw, 2 mono or 1 stereo." },
       { ...port("Dante / AES67 (PoE)", "dante", "bidirectional", "rj45"), addressable: true, channelCount: 2, poeDrawW: 5, notes: "RJ-45, 2x2 channels. Takes PoE." },
       { ...port("Power 12 VDC", "power", "input", "phoenix"), notes: "2-pole captive screw. Optional when PoE powers the unit." },
+      { ...port("Config (USB mini-B)", "usb", "bidirectional", "usb-mini"), notes: "Front panel USB mini-B, setup and firmware only." },
     ],
   },
   {
@@ -2909,6 +2910,8 @@ export const templates: DeviceTemplate[] = [
       { ...port("RS-232 / IR over DTP 3", "serial", "bidirectional", "phoenix"), notes: "3.5 mm 5-pole captive screw, shared with IR, to the receiver on DTP 3." },
       { ...port("RS-232 / IR over DTP 4", "serial", "bidirectional", "phoenix"), notes: "3.5 mm 5-pole captive screw, shared with IR, to the receiver on DTP 4." },
       { ...port("AC Mains", "power", "input", "iec"), notes: "Internal supply." },
+      { ...port("LAN", "ethernet", "bidirectional", "rj45"), addressable: true, linkSpeed: "100M", notes: "Rear RJ-45, 10/100Base-T. Control and the internal web page." },
+      { ...port("Config (USB mini-B)", "usb", "bidirectional", "usb-mini"), notes: "Front panel USB mini-B, setup only." },
     ],
   },
   {
@@ -3053,9 +3056,11 @@ export const templates: DeviceTemplate[] = [
       { ...port("HDMI In 4", "hdmi", "input", "hdmi"), notes: "HDMI type A female." },
       { ...port("DTP / HDBT Out", "hdbaset", "output", "rj45"), notes: "RJ-45, DTP 330 or HDBaseT, 330 ft (100 m) over shielded twisted pair. 12 W remote power budget. Not a network port." },
       { ...port("RS-232", "serial", "bidirectional", "phoenix"), notes: "3.5 mm 3-pole captive screw." },
-      { ...port("Contact / Tally", "contact-closure", "bidirectional", "phoenix"), notes: "Input-select contacts shared with tally outputs: three 2-pole and two 4-pole 3.5 mm captive screw. Tally +5 VDC 0.2 A. Auto-switch is a separate 2-pole." },
+      { ...port("Contact / Tally", "contact-closure", "bidirectional", "phoenix"), notes: "Six captive screw ports: 1-3 are 2-pole, 4-6 are 4-pole (+5 VDC). 1-4 select inputs, 5 and 6 are for a control processor. Tally +5 VDC 0.2 A." },
       { ...port("Config (USB mini-B)", "usb", "bidirectional", "usb-mini"), notes: "Front panel USB mini-B, setup only." },
       { ...port("Power 12 VDC", "power", "input", "phoenix"), notes: "2-pole captive screw." },
+      { ...port("RS-232 / IR over DTP", "serial", "bidirectional", "phoenix"), notes: "3.5 mm 5-pole captive screw, shared with IR, to the receiver." },
+      { ...port("Auto Switch", "contact-closure", "input", "phoenix"), notes: "3.5 mm 2-pole captive screw. Short the pins for auto-input switching." },
     ],
   },
   {
@@ -3106,6 +3111,7 @@ export const templates: DeviceTemplate[] = [
       { ...port("NAV 1G / PoE+", "ethernet", "bidirectional", "rj45"), poeDrawW: 25.5, addressable: true, linkSpeed: "1G", notes: "RJ-45, 1GbE to the NAV network. PoE+ 802.3at class 4." },
       { ...port("RS-232", "serial", "bidirectional", "phoenix"), notes: "3.5 mm 3-pole captive screw." },
       { ...port("Power 12 VDC", "power", "input", "phoenix"), notes: "2-pole captive screw. Optional when PoE+ powers the unit." },
+      { ...port("Config (USB-C)", "usb", "bidirectional", "usb-c"), notes: "Front panel USB-C, setup only (IP over USB)." },
     ],
   },
   {
@@ -3118,7 +3124,7 @@ export const templates: DeviceTemplate[] = [
     searchTerms: ["nav sd 121", "60-2040-02", "avoip decoder", "extron", "dwav"],
     widthMm: 109, heightMm: 25, depthMm: 152,
     powerDrawW: 15.2,
-    voltage: "PoE+ class 4",
+    voltage: "PoE+ class 4 or 12 VDC",
     unitCost: 2262.3,   // sale price (CRM Unit_Price / MSRP) - never dealer cost in this public file
     dwavVerified: true,
     // Compact 1G scaling decoder. Extron describes it as mounting behind a display or near a projector. Quarter rack wide.
@@ -3126,9 +3132,11 @@ export const templates: DeviceTemplate[] = [
     ports: [
       { ...port("NAV 1G / PoE+", "ethernet", "bidirectional", "rj45"), addressable: true, poeDrawW: 15.2, linkSpeed: "1G", notes: "RJ-45, 1GbE from the NAV network. PoE+ 802.3at class 4." },
       { ...port("HDMI Out", "hdmi", "output", "hdmi"), notes: "HDMI type A female." },
-      { ...port("RS-232", "serial", "bidirectional", "phoenix"), notes: "Connector style not stated in the brochure; captive screw on the rest of the line." },
-      { ...port("IR", "ir", "output", "phoenix"), notes: "Connector style not stated in the brochure." },
-      { ...port("Digital I/O", "gpio", "bidirectional", "phoenix"), notes: "Count and connector style not stated in the brochure." },
+      { ...port("RS-232", "serial", "bidirectional", "phoenix"), notes: "3.5 mm 5-pole captive screw, shared with IR." },
+      { ...port("IR", "ir", "output", "phoenix"), notes: "On the same 5-pole captive screw as RS-232." },
+      { ...port("Digital I/O", "gpio", "bidirectional", "phoenix"), channelCount: 2, notes: "3.5 mm 3-pole captive screw, 2 digital I/O and ground." },
+      { ...port("Config (USB-C)", "usb", "bidirectional", "usb-c"), notes: "Front panel USB-C, setup only (IP over USB)." },
+      { ...port("Power 12 VDC", "power", "input", "phoenix"), notes: "2-pole captive screw, 12 VDC 1.4 A minimum. Optional when PoE+ powers the unit." },
     ],
   },
   {
